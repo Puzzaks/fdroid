@@ -1,0 +1,86 @@
+name: Update F-Droid Repository
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [update-fdroid]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install fdroidserver & Android build-tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fdroidserver apksigner aapt2
+
+      - name: Sync latest signed APKs from Puzzaks GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/sync_releases.py
+
+      - name: Prepare F-Droid signing config
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+        run: |
+          echo "$FDROID_KEYSTORE_B64" | base64 -d > puzzak-fdroid-repo.jks
+          chmod 600 puzzak-fdroid-repo.jks
+          python3 -c '
+          import os
+          with open("config.yml", "r", encoding="utf-8") as f:
+              text = f.read()
+          text = text.replace("__KEYSTORE_PASS__", os.environ["FDROID_KEYSTORE_PASS"])
+          text = text.replace("__KEY_PASS__", os.environ["FDROID_KEY_PASS"])
+          with open("config.yml", "w", encoding="utf-8") as f:
+              f.write(text)
+          '
+          chmod 600 config.yml
+
+      - name: Generate signed F-Droid repo index (v1 & v2)
+        run: |
+          fdroid update --create-metadata --use-date-from-apk
+          ls -la repo/
+
+      - name: Stage GitHub Pages site
+        run: |
+          mkdir -p _site/repo
+          cp index.html _site/index.html
+          cp -r repo/* _site/repo/
+          touch _site/.nojekyll
+
+      - name: Clean sensitive files before upload
+        if: always()
+        run: |
+          rm -f puzzak-fdroid-repo.jks config.yml
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
