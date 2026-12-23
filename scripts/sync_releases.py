@@ -17,6 +17,7 @@ FINGERPRINT = "9B654FB00A5A8291BBB5AB7F87F32EA18306F33806BEE7F9563CD86DAA4669E8"
 APPS = [
     {
         "repo": "PAIOS",
+        "fdroid_tag_prefix": "paios-",
         "name": "PAIOS",
         "package": "page.puzzak.paios",
         "summary": "Personal AI Operating System — 100% offline on-device Gemini Nano assistant with Remote MCP, Floating Bubbles & Local AI Server.",
@@ -25,6 +26,7 @@ APPS = [
     },
     {
         "repo": "speech",
+        "fdroid_tag_prefix": "speech-",
         "name": "Speech Services (TinyASR & TTS)",
         "package": "page.puzzak.speech",
         "summary": "Offline voice input (Android On-Device + whisper.cpp TinyASR) & headless Read Aloud TTS companion for PAIOS.",
@@ -33,6 +35,7 @@ APPS = [
     },
     {
         "repo": "PTK",
+        "fdroid_tag_prefix": "ptk-",
         "name": "PTK (Puzzak's ToolKit)",
         "package": "page.puzzak.ptk",
         "summary": "Server telemetry, Statuspage incident monitoring, and TCP ping diagnostics with M3x Mesh tools.",
@@ -41,6 +44,7 @@ APPS = [
     },
     {
         "repo": "alerts",
+        "fdroid_tag_prefix": "alerts-",
         "name": "Air Raid Alerts",
         "package": "page.puzzak.alerts",
         "summary": "Ukraine air raid alerts map and M3x Mesh companion extension.",
@@ -93,21 +97,29 @@ def main():
     repo_dir.mkdir(parents=True, exist_ok=True)
     synced = []
 
+    # Query dedicated F-Droid releases hosted in Puzzaks/fdroid first
+    fdroid_releases = []
+    try:
+        fdroid_releases = gh_get_json(
+            f"https://api.github.com/repos/{OWNER}/fdroid/releases?per_page=30"
+        )
+    except Exception as e:
+        print(f"Warning: failed to query {OWNER}/fdroid releases: {e}")
+
     for app in APPS:
         gh_repo = app["repo"]
-        print(f"==> Checking {OWNER}/{gh_repo}...")
-        try:
-            releases = gh_get_json(
-                f"https://api.github.com/repos/{OWNER}/{gh_repo}/releases?per_page=10"
-            )
-        except Exception as e:
-            print(f"    Warning: failed to query releases for {gh_repo}: {e}")
-            continue
+        prefix = app["fdroid_tag_prefix"].lower()
+        print(f"==> Checking {OWNER}/fdroid ({prefix}*) then {OWNER}/{gh_repo}...")
 
         chosen_release = None
         chosen_asset = None
-        for rel in releases:
+
+        # 1. Prefer dedicated F-Droid releases in Puzzaks/fdroid (e.g. paios-v1.10.2-beta.1)
+        for rel in fdroid_releases:
             if rel.get("draft"):
+                continue
+            tag = str(rel.get("tag_name", "")).lower()
+            if not tag.startswith(prefix):
                 continue
             if rel.get("prerelease") and not app["include_prerelease"]:
                 continue
@@ -115,19 +127,28 @@ def main():
             if asset:
                 chosen_release = rel
                 chosen_asset = asset
+                print(f"    Matched dedicated F-Droid release {rel['tag_name']} in {OWNER}/fdroid")
                 break
 
-        # If prerelease is enabled for PAIOS, prefer latest release that has _FDroid.apk
-        if app["include_prerelease"]:
+        # 2. Fallback to the app's own GitHub repo if no dedicated F-Droid release exists yet
+        if not chosen_asset:
+            try:
+                releases = gh_get_json(
+                    f"https://api.github.com/repos/{OWNER}/{gh_repo}/releases?per_page=10"
+                )
+            except Exception as e:
+                print(f"    Warning: failed to query releases for {gh_repo}: {e}")
+                continue
+
             for rel in releases:
                 if rel.get("draft"):
                     continue
-                for a in rel.get("assets", []):
-                    if "_fdroid.apk" in str(a.get("name", "")).lower():
-                        chosen_release = rel
-                        chosen_asset = a
-                        break
-                if chosen_asset and "_fdroid.apk" in str(chosen_asset.get("name", "")).lower():
+                if rel.get("prerelease") and not app["include_prerelease"]:
+                    continue
+                asset = pick_apk_asset(rel.get("assets", []), app["prefer_patterns"])
+                if asset:
+                    chosen_release = rel
+                    chosen_asset = asset
                     break
 
         if not chosen_asset or not chosen_release:

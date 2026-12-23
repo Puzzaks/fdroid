@@ -1,6 +1,8 @@
 name: Update F-Droid Repository
 
 on:
+  release:
+    types: [published, edited]
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
