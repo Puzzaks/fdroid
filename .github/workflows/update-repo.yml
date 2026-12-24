@@ -49,7 +49,16 @@ jobs:
           FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
           FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
         run: |
-          echo "$FDROID_KEYSTORE_B64" | base64 -d > puzzak-fdroid-repo.jks
+          python3 -c '
+          import base64, os, re, sys
+          raw = re.sub(r"\s+", "", os.environ.get("FDROID_KEYSTORE_B64", ""))
+          if not raw:
+              sys.exit("FDROID_KEYSTORE_B64 secret is empty")
+          pad = (-len(raw)) % 4
+          data = base64.b64decode(raw + ("=" * pad))
+          with open("puzzak-fdroid-repo.jks", "wb") as out:
+              out.write(data)
+          '
           chmod 600 puzzak-fdroid-repo.jks
           python3 -c '
           import os
