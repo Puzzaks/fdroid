@@ -64,8 +64,8 @@ jobs:
           import os
           with open("config.yml", "r", encoding="utf-8") as f:
               text = f.read()
-          text = text.replace("__KEYSTORE_PASS__", os.environ["FDROID_KEYSTORE_PASS"])
-          text = text.replace("__KEY_PASS__", os.environ["FDROID_KEY_PASS"])
+          text = text.replace("__KEYSTORE_PASS__", os.environ["FDROID_KEYSTORE_PASS"].lstrip("\ufeff").strip())
+          text = text.replace("__KEY_PASS__", os.environ["FDROID_KEY_PASS"].lstrip("\ufeff").strip())
           with open("config.yml", "w", encoding="utf-8") as f:
               f.write(text)
           '
@@ -74,7 +74,7 @@ jobs:
       - name: Generate signed F-Droid repo index (v1 & v2)
         run: |
           mkdir -p metadata repo
-          fdroid update --create-metadata --use-date-from-apk
+          fdroid update --create-metadata --use-date-from-apk --verbose
           ls -la repo/
 
       - name: Stage GitHub Pages site
