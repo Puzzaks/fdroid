@@ -51,7 +51,7 @@ jobs:
         run: |
           python3 -c '
           import base64, os, re, sys
-          raw = re.sub(r"\s+", "", os.environ.get("FDROID_KEYSTORE_B64", ""))
+          raw = re.sub(r"[^A-Za-z0-9+/=]", "", os.environ.get("FDROID_KEYSTORE_B64", "").lstrip("\ufeff"))
           if not raw:
               sys.exit("FDROID_KEYSTORE_B64 secret is empty")
           pad = (-len(raw)) % 4
