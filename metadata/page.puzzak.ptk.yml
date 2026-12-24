@@ -1,0 +1,19 @@
+Categories:
+  - System
+  - Connectivity
+License: Unlicense
+AuthorName: Puzzak
+AuthorWebSite: https://puzzak.page
+WebSite: https://puzzak.page
+SourceCode: https://github.com/Puzzaks/PTK
+IssueTracker: https://github.com/Puzzaks/PTK/issues
+AutoName: PTK
+Name: PTK (Puzzak's ToolKit)
+Summary: Server telemetry, Statuspage monitor & TCP ping with M3x Mesh
+Description: |-
+  Puzzak's ToolKit (PTK) is a Material 3 Android utility for monitoring servers, Statuspage incidents, and network latency, with built-in M3x Mesh tools for PAIOS.
+
+  Features:
+  * Real-time server telemetry and TCP ping diagnostics
+  * Statuspage incident monitoring and notifications
+  * Headless M3x Mesh tool integration so PAIOS can query server health offline or locally

@@ -1,6 +1,7 @@
 repo_url: "https://puzzaks.github.io/fdroid/repo"
-repo_name: "Puzzak Apps (F-Droid Repo)"
-repo_description: "Official self-hosted F-Droid repository for Puzzak's Android apps — PAIOS, Speech Services, PTK, and Air Raid Alerts."
+repo_name: "Puzzak's Apps"
+repo_description: "Official repository for Puzzak's Android apps — PAIOS, Speech Services, and PTK."
+repo_icon: "icon.png"
 archive_older: 0
 repo_keyalias: "puzzak-fdroid"
 keystore: "puzzak-fdroid-repo.jks"

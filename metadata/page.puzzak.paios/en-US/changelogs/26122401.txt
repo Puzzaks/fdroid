@@ -1,0 +1,6 @@
+v1.10.3 Hardening & Reliability:
+- Local AI Server Bearer token auth, same-origin/loopback CORS, and 20 MB body cap
+- Overlay & Mesh signing-certificate verification and safe content:// bitmap checks
+- Opt-in online resource sync (+ Sync now) and toggleable Android Cloud Backup (MCP secrets excluded)
+- MCP OAuth auto-save, expiry/redirect fixes, protocol compliance & Stop cancellation
+- Non-blocking title regeneration, draft follow-ups while streaming, Bubble/Voice/EXIF/Mesh timeout fixes, and 715 localized strings across 6 languages

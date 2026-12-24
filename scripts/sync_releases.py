@@ -42,15 +42,6 @@ APPS = [
         "include_prerelease": False,
         "prefer_patterns": ["_fdroid.apk", "_github.apk", ".apk"],
     },
-    {
-        "repo": "alerts",
-        "fdroid_tag_prefix": "alerts-",
-        "name": "Air Raid Alerts",
-        "package": "page.puzzak.alerts",
-        "summary": "Ukraine air raid alerts map and M3x Mesh companion extension.",
-        "include_prerelease": False,
-        "prefer_patterns": ["_fdroid.apk", "_github.apk", ".apk"],
-    },
 ]
 
 
@@ -207,7 +198,7 @@ def main():
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Puzzak Apps — F-Droid Repository</title>
+  <title>Puzzak's Apps — F-Droid Repository</title>
   <style>
     :root {{
       --bg: #0b1412;
@@ -272,7 +263,7 @@ def main():
 <body>
   <div class="wrap">
     <header>
-      <h1>Puzzak Apps — F-Droid Repository</h1>
+      <h1>Puzzak's Apps</h1>
       <p class="lead">
         Official self-hosted F-Droid repository for <strong>PAIOS</strong> and its M3x companion apps.
         Tap below to add this repository in <strong>F-Droid</strong>, <strong>Droid-ify</strong>, or <strong>Neo Store</strong>.

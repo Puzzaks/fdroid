@@ -73,7 +73,10 @@ jobs:
 
       - name: Generate signed F-Droid repo index (v1 & v2)
         run: |
-          mkdir -p metadata repo
+          mkdir -p metadata repo/icons
+          if [ -f assets/icon.png ]; then
+            cp assets/icon.png repo/icons/icon.png
+          fi
           fdroid update --create-metadata --use-date-from-apk --verbose
           ls -la repo/
 

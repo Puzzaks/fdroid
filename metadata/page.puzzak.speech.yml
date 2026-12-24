@@ -1,0 +1,19 @@
+Categories:
+  - System
+  - Multimedia
+License: Unlicense
+AuthorName: Puzzak
+AuthorWebSite: https://puzzak.page
+WebSite: https://puzzak.page
+SourceCode: https://github.com/Puzzaks/speech
+IssueTracker: https://github.com/Puzzaks/speech/issues
+AutoName: Speech Services
+Name: Speech Services (TinyASR & TTS)
+Summary: Offline speech-to-text & Read Aloud TTS companion for PAIOS
+Description: |-
+  Standalone offline speech companion app for PAIOS and Android's M3x Mesh ecosystem.
+
+  Features:
+  * On-device speech recognition via Android On-Device STT and whisper.cpp TinyASR
+  * Headless Read Aloud text-to-speech (TTS) service for PAIOS chat and Assistant Overlay
+  * Works 100% offline with zero cloud audio uploads

@@ -1,0 +1,9 @@
+PAIOS (Personal AI Operating System) — приватний Android-клієнт із відкритим кодом для 100% офлайн-роботи з Gemini Nano на пристрої через Android AICore.
+
+Основні можливості:
+• 100% офлайн-інференс на пристрої (Gemini Nano v2/v3/v4, режим міркувань, аналіз зображень, власні системні промпти)
+• Системний оверлей асистента та плаваючі бульбашки чату Android
+• Локальний OpenAI-сумісний AI-сервер і вебінтерфейс із Bearer-авторизацією
+• Віддалені MCP-сервери з підтримкою OAuth 2.0 PKCE, Bearer та API Key
+• Розширення M3x Mesh (PTK, Speech Services, Wikipedia, SearXNG, Погода)
+• Окрема збірка для F-Droid без Firebase

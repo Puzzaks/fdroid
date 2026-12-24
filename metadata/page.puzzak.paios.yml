@@ -1,0 +1,23 @@
+Categories:
+  - Science & Education
+  - System
+License: Unlicense
+AuthorName: Puzzak
+AuthorWebSite: https://puzzak.page
+WebSite: https://puzzak.page
+SourceCode: https://github.com/Puzzaks/PAIOS
+IssueTracker: https://github.com/Puzzaks/PAIOS/issues
+Changelog: https://github.com/Puzzaks/PAIOS/blob/main/CHANGELOG.md
+AutoName: PAIOS
+Name: PAIOS
+Summary: 100% offline on-device Gemini Nano AI assistant
+Description: |-
+  PAIOS (Personal AI Operating System) is a private, open-source Android client for running Google's on-device Gemini Nano (via Android AICore) completely offline.
+
+  Key features:
+  * 100% offline on-device inference (Gemini Nano v2/v3/v4, thinking mode, multimodal vision, and custom system prompts)
+  * System-wide Assistant Overlay and Android Floating Chat Bubbles
+  * Local OpenAI-compatible AI Server and self-hosted Web UI with Bearer token authentication
+  * Remote MCP (Model Context Protocol) with OAuth 2.0 PKCE, Bearer, and API Key support
+  * Inter-app M3x Mesh extensions (PTK, Speech Services, Wikipedia, SearXNG, Weather)
+  * Dedicated no-Firebase F-Droid build with opt-in online sync and toggleable Android Cloud Backup (MCP secrets always excluded)
